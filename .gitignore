@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.env
+.DS_Store
+backend/data/
+data-prd-test/
+backend/data-prd-test/

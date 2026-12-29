@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cores fixas do sistema (não mudam entre claro/escuro). */
+:root {
+    --color-green: 37 211 102;
+    /* verde de sucesso (estilo WhatsApp) */
+    --color-on-solid: 17 19 24;
+    /* texto sobre botões sólidos (sempre escuro) */
+    --color-orange: 255 106 0;
+    /* cor da marca (admin pode trocar) */
+    --color-blue: 30 144 255;
+    /* cor de destaque (admin pode trocar) */
+}
+
+/* Tema escuro (padrão). */
+:root,
+.dark {
+    --color-ink: 11 11 15;
+    --color-ink-surface: 17 19 24;
+    --color-ink-border: 28 31 38;
+    --color-text: 245 245 247;
+    --color-text-muted: 155 161 172;
+    color-scheme: dark;
+}
+
+/* Tema claro. */
+:root:not(.dark) {
+    --color-ink: 255 255 255;
+    --color-ink-surface: 244 245 247;
+    --color-ink-border: 226 229 234;
+    --color-text: 23 24 28;
+    --color-text-muted: 91 97 110;
+    color-scheme: light;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    @apply bg-ink text-text;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Áreas de toque confortáveis no mobile */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Produto "voando" do botão até o carrinho (ver CartFlyContext). */
+@keyframes cart-fly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    70% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.25);
+    }
+}
+
+/* "Pulinho" do contador do carrinho quando o número muda. */
+@keyframes badge-pop {
+    0% {
+        transform: scale(0.4);
+    }
+
+    60% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Entrada suave dos menus suspensos (ex.: notificações, conta). */
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Esconde a barra de rolagem de carrosséis horizontais (ex.: destaques). */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Rolagem horizontal leve e suave (carrossel de destaques no celular). */
+.carousel {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+/* Respeita quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}

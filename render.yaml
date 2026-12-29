@@ -1,0 +1,25 @@
+# Configuração do Render (Infraestrutura como código).
+# O Render lê este arquivo automaticamente ao criar um "Blueprint".
+services:
+  - type: web
+    name: sitegames
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    buildCommand: npm install --include=dev && npm run build && npm --prefix backend install --include=dev && npm --prefix backend run build
+    startCommand: npm run seed:prod && npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: prd
+      - key: NODE_VERSION
+        value: "24"
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: JWT_SECRET
+        generateValue: true
+      # Ajuste para a URL final do Render depois do 1º deploy, se precisar.
+      - key: CORS_ORIGIN
+        value: "*"
